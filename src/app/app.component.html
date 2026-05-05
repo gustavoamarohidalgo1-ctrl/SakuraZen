@@ -1,0 +1,130 @@
+<app-header [isScrolled]="isScrolled" (navigate)="scrollTo($event)"></app-header>
+
+<main>
+  <section id="hero" class="hero-section">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=2070&auto=format&fit=crop" alt="Sushi Platter Premium">
+    </div>
+    <div class="hero-content container">
+      <h1 class="reveal-text">El Arte del <br><span>Equilibrio</span></h1>
+      <p class="fade-in">Sabor tradicional con una visión contemporánea. Bienvenidos a la experiencia Sakura Zen.</p>
+      <div class="hero-actions fade-in">
+        <a (click)="scrollTo('menu')" class="btn-secondary">Explorar Menú</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section container">
+    <h2 class="section-title">Nuestra Firma</h2>
+    
+    <div class="menu-filters">
+      <button 
+        *ngFor="let cat of categories" 
+        (click)="filterMenu(cat)"
+        [class.active]="selectedCategory === cat"
+        class="filter-btn">
+        {{ cat }}
+      </button>
+    </div>
+
+    <div class="menu-grid">
+      <div *ngFor="let dish of filteredDishes" class="menu-card scroll-reveal">
+        <div class="card-img">
+          <img [src]="dish.image" [alt]="dish.name">
+        </div>
+        <div class="card-info">
+          <h3>{{ dish.name }}</h3>
+          <p>{{ dish.description }}</p>
+          <span class="price">{{ dish.price | currency }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-section scroll-reveal">
+    <div class="container">
+      <h2 class="section-title">Galería</h2>
+      <div class="gallery-grid">
+        <div *ngFor="let img of galleryImages" class="gallery-item">
+          <img [src]="img" alt="Momento Sakura Zen">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials-section scroll-reveal">
+    <div class="container">
+      <div class="testimonials-grid">
+        <div *ngFor="let t of testimonials" class="testimonial-card">
+          <p class="quote">"{{ t.text }}"</p>
+          <div class="author-info">
+            <span class="name">{{ t.author }}</span>
+            <span class="role">{{ t.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chefs" class="chefs-section container scroll-reveal">
+    <h2 class="section-title">Maestros del Sabor</h2>
+    <div class="chefs-grid">
+      <div *ngFor="let chef of chefs" class="chef-card">
+        <div class="chef-img">
+          <img [src]="chef.image" [alt]="chef.name">
+        </div>
+        <div class="chef-info">
+          <h3>{{ chef.name }}</h3>
+          <span class="role">{{ chef.role }}</span>
+          <p>{{ chef.bio }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-content scroll-reveal">
+        <h2 class="section-title">Wabi-Sabi</h2>
+        <p>En la imperfección reside la belleza. En Sakura Zen, honramos las estaciones y la pureza de los ingredientes. Cada plato es un diálogo entre el chef y la naturaleza.</p>
+        <ul class="features">
+          <li>Ingredientes de Origen</li>
+          <li>Técnicas Milenarias</li>
+          <li>Pasión por el Detalle</li>
+        </ul>
+      </div>
+      <div class="about-image scroll-reveal">
+        <img src="https://images.unsplash.com/photo-1493857671297-66f198244ca0?q=80&w=2070&auto=format&fit=crop" alt="Interior Zen">
+      </div>
+    </div>
+  </section>
+  <section id="reserve" class="reserve-section container scroll-reveal">
+    <h2 class="section-title">Reserva tu Mesa</h2>
+    <div class="reserve-container">
+      <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="reserve-form">
+        <div class="form-group">
+          <input type="text" formControlName="name" placeholder="Nombre completo" required>
+        </div>
+        <div class="form-group">
+          <input type="email" formControlName="email" placeholder="Correo electrónico" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="date" formControlName="date" required>
+          </div>
+          <div class="form-group">
+            <input type="number" formControlName="guests" placeholder="Personas" min="1" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="!reservationForm.valid">Confirmar Reserva</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<button class="fab-reserve" (click)="scrollTo('reserve')">
+  <span class="fab-icon">⛩️</span>
+  <span class="fab-text">Reservar</span>
+</button>
+
+<app-footer></app-footer>

@@ -1,0 +1,12 @@
+<header [class.scrolled]="isScrolled">
+  <nav class="container">
+    <div class="logo">SAKURA <span>ZEN</span></div>
+    <ul class="nav-links">
+      <li><a (click)="onNavigate('hero')">Inicio</a></li>
+      <li><a (click)="onNavigate('menu')">Menú</a></li>
+      <li><a (click)="onNavigate('about')">Filosofía</a></li>
+      <li><a (click)="onNavigate('reserve')">Reservar</a></li>
+    </ul>
+    <button class="btn-primary" (click)="onNavigate('reserve')">Reservar</button>
+  </nav>
+</header>

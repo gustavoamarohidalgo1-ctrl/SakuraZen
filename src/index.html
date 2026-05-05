@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Sakura Zen | Cocina Japonesa</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <style>
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    .loader-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #f1faee;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeInOut 2s infinite;
+    }
+    .loader-logo span { color: #e63946; }
+    .loader-bar {
+      width: 100px;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      position: relative;
+    }
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: #e63946;
+      animation: load 2s infinite;
+    }
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    @keyframes load {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+    .loaded #splash-screen {
+      opacity: 0;
+      visibility: hidden;
+    }
+    /* Custom Cursor Styles */
+    #custom-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 1px solid #e63946;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background 0.3s;
+    }
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: #e63946;
+      width: 0%;
+      z-index: 10001;
+    }
+    @media (max-width: 768px) {
+      #custom-cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="custom-cursor"></div>
+  <div id="scroll-progress"></div>
+  <div id="splash-screen">
+    <div class="loader-logo">SAKURA <span>ZEN</span></div>
+    <div class="loader-bar"></div>
+  </div>
+  <app-root></app-root>
+</body>
+</html>
